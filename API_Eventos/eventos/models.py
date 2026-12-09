@@ -25,10 +25,13 @@ class Evento(models.Model):
     categoria = models.ForeignKey(
         Categoria,
         on_delete=models.PROTECT,
-        related_name='eventos')
+        related_name='eventos',
+        null=True, 
+        blank=True)
     etiquetas = models.ManyToManyField(
         Etiqueta,
-        related_name='eventos')
+        related_name='eventos', 
+        blank=True)
     organizador = models.ForeignKey(
         User,
         on_delete=models.CASCADE,
