@@ -21,7 +21,7 @@ class RegistroSerializer(serializers.ModelSerializer):
     def validate(self, attrs):
         if attrs['password'] != attrs['password2']:
             raise serializers.ValidationError(
-                {'password2': 'Las contraseñas no coinciden.'})
+                {'password2': ['Las contraseñas no coinciden.']})
         return attrs
 
     def create(self, validated_data):
@@ -59,9 +59,8 @@ class EventoSerializer(serializers.ModelSerializer):
                 'El título debe tener al menos 3 caracteres.')
         return value.strip()
 
-    def validate(self, attrs):
-        descripcion = attrs.get('descripcion')
-        if descripcion is not None and len(descripcion.strip()) < 10:
+    def validate_descripcion(self, value):
+        if len(value.strip()) < 10:
             raise serializers.ValidationError(
-                {'descripcion': 'La descripción debe tener al menos 10 caracteres.'})
-        return attrs
+                'La descripción debe tener al menos 10 caracteres.')
+        return value.strip()
